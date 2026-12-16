@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "title": "Q1 Product Roadmap",
+    "content": "Finalize mobile offline sync, ship export to Markdown, and review onboarding drop-off.",
+    "isCompleted": false
+  },
+  {
+    "id": 2,
+    "title": "Grocery List",
+    "content": "Avocados, eggs, sourdough bread, ground coffee, and sparkling water.",
+    "isCompleted": true
+  },
+  {
+    "id": 3,
+    "title": "Book Recommendations",
+    "content": "Designing Data-Intensive Applications; The Creative Act.",
+    "isCompleted": false
+  },
+  {
+    "id": 4,
+    "title": "Dentist Appointment",
+    "content": "Call clinic to reschedule routine cleaning for next Tuesday morning.",
+    "isCompleted": true
+  },
+  {
+    "id": 5,
+    "title": "Weekend Trip Packing",
+    "content": "Charger, passport, rain jacket, running shoes, and toiletries.",
+    "isCompleted": false
+  }
+]
