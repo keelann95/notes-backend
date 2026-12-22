@@ -1,34 +1,54 @@
-
+const express = require("express");
+const path = require("path");
 const fs = require("fs/promises");
-const Path = require("path");
 
-const readFile = async () => {
+const app = express();
+const port = 3000;
+
+app.use(express.json());
+
+app.get("/", async (req, res) => {
   try {
-    // 1. Create a safe file path
-    const filePath = Path.join(__dirname, "data.json");
+    const filePath = path.join(__dirname, "data.json");
+    const data = await fs.readFile(filePath, "utf-8");
+    const parsedData = JSON.parse(data);
 
-    // 2. Read the file
-    const readData = await fs.readFile(filePath, "utf-8");
-
-    // 3. Convert JSON into JavaScript data
-    const items = JSON.parse(readData);
-
-    // 4. Filter completed tasks
-    const completedItems = items.filter(
-      (item) => item.isCompleted
-    );
-
-    // 5. Transform their titles
-    const formattedTitles = completedItems.map(
-      (item) => item.title.toUpperCase()
-    );
-
-    // 6. Display results
-    console.log("Processed Completed Titles:", formattedTitles);
-
+    res.status(200).json(parsedData);
   } catch (error) {
-    console.error("Failed to process file:", error.message);
+    console.error("there was a problem", error);
   }
-};
+});
 
-readFile();
+app.post("/", async (req, res) => {
+  try {
+    const filepath = path.join(__dirname, "data.json");
+    const newNote = {
+        id:Date.now(), ...req.body
+    }
+    //default to an empty array if the fie doesn't exist
+    let notes = [];
+    try {
+      const readData = await fs.readFile(filepath, "utf-8");
+      notes = JSON.parse(readData);
+    } catch (error) {
+      if (error !== "ENOENT") throw Error;
+    }
+
+    notes.push(newNote);
+
+    await fs.writeFile(filepath, JSON.stringify(notes, null, 2));
+
+    res.status(201).json({
+      note: newNote,
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      message: "Could not create note",
+    });
+  }
+});
+
+app.listen(port, () => {
+  console.log(`your app is running on port, ${port}`);
+});
