@@ -23,8 +23,9 @@ app.post("/", async (req, res) => {
   try {
     const filepath = path.join(__dirname, "data.json");
     const newNote = {
-        id:Date.now(), ...req.body
-    }
+      id: Date.now(),
+      ...req.body,
+    };
     //default to an empty array if the fie doesn't exist
     let notes = [];
     try {
@@ -47,6 +48,30 @@ app.post("/", async (req, res) => {
       message: "Could not create note",
     });
   }
+});
+
+app.patch("/:id", async (req, res) => {
+  try {
+    //get id from url
+    const id = req.params.id;
+    const numberId = Number.parseInt(id);
+
+    const filePath = path.join(__dirname, "data.json");
+    const readFile = await fs.readFile(filePath, "utf-8");
+
+    //change id string to number
+    if (numberId !== -1) {
+      res.status(404).json({
+        message: "id not mismatch",
+      });
+    }
+
+    const newUpdates = req.body;
+    const newUpdatedNote = readFile;
+  } catch (error) {
+    console.error(error);
+  }
+  
 });
 
 app.listen(port, () => {
